@@ -1,6 +1,4 @@
-# MaaEnd AI Agent 编码指南
-
-欢迎参与 MaaEnd 的开发！本指南旨在帮助 AI Agent 快速理解项目结构及编码规范，以提供更高质量的代码建议。
+# MaaEnd 开发与审查
 
 ## 项目概览
 
@@ -40,31 +38,16 @@
 - **国际化同步**：新增任务时，必须在 `assets/locales/` 下的相关语言 JSON 文件中添加对应的任务名称及描述。
 - **配置同步**：`assets/interface.json` 的修改需要手动从 `install` 目录同步回源码（如果是通过工具修改）。
 
-### 4. 代码格式化规范
+### 4. 格式化
 
-- **Prettier 约束**：所有 JSON、YAML 文件必须遵循 `.prettierrc` 的配置。
-- **关键规则**：
-    - 缩进宽度以 `.prettierrc` 为唯一准则，通常是 4 个空格。
-    - 数组格式受 `prettier-plugin-multiline-arrays` 插件影响，数组元素必须换行排列（阈值为 1）。
-    - 提交前请务必执行格式化，确保代码风格统一。
+- 提交前按仓库的 [Prettier 配置](.prettierrc.mjs) 格式化改动文件。使用配置中的文件类型覆盖规则和数组换行插件。
 
-## 审查重点
+## 审查
 
-在审查代码（Review）时，请重点关注以下事项：
-
-- **协议字段校验**：检查 Pipeline 和 Interface JSON 中的字段是否合法，是否存在拼写错误或使用了协议不支持的属性。参考相关协议文档。
-- **禁止硬延迟**：检查是否出现了不必要的 `pre_delay`, `post_delay`, `timeout`。应优先考虑通过增加中间识别节点来优化流程。
-- **截图效率**：检查 `next` 列表是否足够完善。理想情况下，应能覆盖当前操作后所有可能的预期画面，实现“一次心跳，立即命中”。
-- **坐标合法性**：所有新定义的 `roi` 或 `target` 坐标必须基于 **1280x720** 分辨率。
-- **代码格式化**：确保代码符合 `.prettierrc` 规范，特别是 JSON 中的缩进格式。
-- **国际化缺失**：检查新增任务是否在 `assets/locales/` 文件夹中配置了多语言文本。
-- **逻辑边界**：检查 Pipeline 是否处理了异常情况（如弹窗阻断）。每一步点击后都应有相应的识别验证。
-- **Go 职责界限**：审查 Go Service 中的代码是否包含本应由 Pipeline 处理的业务逻辑。确保 Go 仅作为“工具”被 Pipeline 调用。
-- **配置文件同步**：若修改了任务列表，务必确认 `assets/interface.json` 已正确更新。
+- 按上述规范核对改动。重点检查异常弹窗、点击后的状态验证、无必要的等待与超时，以及 `next` 能否覆盖预期画面。
+- 新增任务时对照任务列表检查接口、本地化和安装目录同步结果。
 
 ## 相关文档链接
-
-建议调取以下文档（通过读取文件或使用工具访问网页）以辅助理解和开发：
 
 - [MaaFramework Pipeline 协议规范](https://github.com/MaaXYZ/MaaFramework/raw/refs/heads/main/docs/en_us/3.1-PipelineProtocol.md)
 - [MaaFramework 项目接口 V2](https://github.com/MaaXYZ/MaaFramework/raw/refs/heads/main/docs/en_us/3.3-ProjectInterfaceV2.md)
